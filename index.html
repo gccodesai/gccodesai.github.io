@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaurav Chadha | AI Practitioner</title>
-<meta name="description" content="Gaurav Chadha: program and transformation leader learning AI hands-on by building LLM app prototypes. Agents, RAG, guardrails and evals.">
+<meta name="description" content="Gaurav Chadha: program and transformation leader learning AI hands-on by building LLM app prototypes. Agents, RAG, AI geocoding, guardrails and evals.">
 <!-- These tags control the preview card when you share the link on LinkedIn -->
 <meta property="og:title" content="Gaurav Chadha | AI Practitioner">
 <meta property="og:description" content="Program and transformation leader learning AI hands-on by building LLM app prototypes.">
@@ -247,6 +247,28 @@ h1 .line + .line { animation-delay: .12s; }
    status: "live" (has a working demo) or "wip" (code only for now)
    ============================================================ */
 const PROJECTS = [
+  {
+    title: "Shorts Atlas",
+    kind: "AI geocoding · Evals · Guardrails",
+    status: "live",
+    statusLabel: "Live",
+    shipped: "Nov 2026",
+    summary: "Type a word, song title or theme and see YouTube Shorts about it on a world map. An LLM reads each video's title and tags to work out where it was filmed, but it has to quote its evidence, and every answer is checked against real place data before a pin goes on the map.",
+    metrics: [
+      ["91%", "correct pins (rules alone: 39%)"],
+      ["0%", "wrong pins on place-less videos (rules: 40%)"],
+      ["100%", "precision on 82 hand-labelled cases"],
+      ["~4 s", "AI time, on a free daily allowance"]
+    ],
+    points: [
+      "Three eval runs drove four fixes, including a mode where the AI has the final say, because every remaining wrong pin came from the rules.",
+      "Caught test-set leakage in the prompt examples, swapped in held-out ones, and added a test so it can't happen again.",
+      "Video text is untrusted: personal details and injection attempts are stripped before the model sees it, and a 70B vs 8B comparison picked the cheaper model at 1/7 the cost."
+    ],
+    stack: ["JavaScript", "Cloudflare Workers + Workers AI", "Llama 3.1 8B", "YouTube Data API", "MapLibre", "GitHub Actions"],
+    demo: "https://shorts-atlas.pages.dev",
+    code: "https://github.com/gccodesai/shorts-atlas"
+  },
   {
     title: "AI Governance Assistant",
     kind: "RAG · Guardrails · Evals · Observability",
