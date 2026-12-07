@@ -248,6 +248,28 @@ h1 .line + .line { animation-delay: .12s; }
    ============================================================ */
 const PROJECTS = [
   {
+    title: "CVE Explorer",
+    kind: "Data pipeline · LLM classification · Evals",
+    status: "live",
+    statusLabel: "Live",
+    shipped: "Dec 2026",
+    summary: "An interactive map of every published security vulnerability (CVE), rebuilt every day from the official CVE List and NIST's National Vulnerability Database. Explore by year and severity, by weakness type such as SQL injection, or by language and platform.",
+    metrics: [
+      ["~300K", "CVEs rebuilt daily, automatically"],
+      ["63%", "sorted by rules, the rest by an LLM"],
+      ["98–99%", "correct when the pipeline decides"],
+      ["64→97%", "LLM accuracy after eval-driven prompt fixes"]
+    ],
+    points: [
+      "Combines two sources that fail in opposite directions: NVD covers older years, the CVE List and CISA cover recent ones.",
+      "Rules first, LLM second: explainable rules place most CVEs, and the LLM labels only the rest, told to answer \"unknown\" rather than guess.",
+      "The daily job applies AI labels only while the latest eval stays at or above 80%, and keeps going on cached data if NVD is down."
+    ],
+    stack: ["Python", "SQLite", "Gemini / Groq", "GitHub Actions", "Cloudflare", "SVG + d3-hierarchy"],
+    demo: "https://cve-explorer.gccodesai.workers.dev",
+    code: "https://github.com/gccodesai/cve-explorer"
+  },
+  {
     title: "Shorts Atlas",
     kind: "AI geocoding · Evals · Guardrails",
     status: "live",
