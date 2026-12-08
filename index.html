@@ -9,6 +9,13 @@
 <meta property="og:title" content="Gaurav Chadha | AI Practitioner">
 <meta property="og:description" content="Program and transformation leader learning AI hands-on by building LLM app prototypes.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://gccodesai.github.io/">
+<meta property="og:image" content="https://gccodesai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Gaurav Chadha, AI Practitioner: portfolio of four live AI app prototypes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gccodesai.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -245,6 +252,7 @@ h1 .line + .line { animation-delay: .12s; }
    YOUR PROJECTS: to add a new one, copy a block below, paste it
    at the top of the list, and change the text. That's it.
    status: "live" (has a working demo) or "wip" (code only for now)
+   page: optional link to a project page on this site, e.g. "cve-explorer/"
    ============================================================ */
 const PROJECTS = [
   {
@@ -253,9 +261,9 @@ const PROJECTS = [
     status: "live",
     statusLabel: "Live",
     shipped: "Dec 2026",
-    summary: "An interactive map of every published security vulnerability (CVE), rebuilt every day from the official CVE List and NIST's National Vulnerability Database. Explore by year and severity, by weakness type such as SQL injection, or by language and platform.",
+    summary: "An interactive map of every published security vulnerability (CVE), rebuilt every day from the official CVE List and NIST's National Vulnerability Database. Explore by year and severity, by weakness type such as SQL injection, or by language and platform, and search 123K affected products.",
     metrics: [
-      ["~300K", "CVEs rebuilt daily, automatically"],
+      ["420K+", "CVEs rebuilt daily, automatically"],
       ["63%", "sorted by rules, the rest by an LLM"],
       ["98–99%", "correct when the pipeline decides"],
       ["64→97%", "LLM accuracy after eval-driven prompt fixes"]
@@ -263,9 +271,11 @@ const PROJECTS = [
     points: [
       "Combines two sources that fail in opposite directions: NVD covers older years, the CVE List and CISA cover recent ones.",
       "Rules first, LLM second: explainable rules place most CVEs, and the LLM labels only the rest, told to answer \"unknown\" rather than guess.",
-      "The daily job applies AI labels only while the latest eval stays at or above 80%, and keeps going on cached data if NVD is down."
+      "A per-model quality gate: AI labels are only used from models whose latest eval scores at least 80%, and the job keeps going on cached data if NVD or the LLM is down.",
+      "Product search without a server: 8,000+ publisher names mapped onto NVD's standard names, then 123K products pre-split into small files the browser fetches on demand."
     ],
-    stack: ["Python", "SQLite", "Gemini / Groq", "GitHub Actions", "Cloudflare", "SVG + d3-hierarchy"],
+    stack: ["Python", "SQLite", "Gemini / Groq", "GitHub Actions", "Cloudflare Workers", "SVG + d3-hierarchy"],
+    page: "cve-explorer/",
     demo: "https://cve-explorer.gccodesai.workers.dev",
     code: "https://github.com/gccodesai/cve-explorer"
   },
@@ -360,6 +370,7 @@ document.getElementById("register").innerHTML = PROJECTS.map((p, i) => {
         <div class="stack">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
         <div class="links">
           ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}">Try the live demo ↗</a>` : ""}
+          ${p.page ? `<a class="btn" href="${esc(p.page)}">Project page</a>` : ""}
           <a class="btn" href="${esc(p.code)}">View code ↗</a>
         </div>
       </div>
