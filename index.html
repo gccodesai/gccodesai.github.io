@@ -18,374 +18,213 @@
 <link rel="canonical" href="https://gccodesai.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a personal "portfolio register" — the PMO status report, reimagined as a showcase.
-   Big left-aligned name, a live summary ledger, then one row per project with ID, status and evidence. */
+/* Layout: case-study cards. Problem first, then what was built, where AI fits, and measured results. */
 :root {
-  --paper: #f3f4f0;
-  --surface: #ffffff;
-  --ink: #12151a;
-  --muted: #5b616b;
-  --rule: #d9dcd4;
-  --accent: #2346d8;
-  --live: #1a7f4b;
-  --live-bg: #e2f3e9;
-  --wip: #8a5a00;
-  --wip-bg: #f8edd3;
-  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ground: #eef1f5;
+  --card: #ffffff;
+  --ink: #131a26;
+  --muted: #56627a;
+  --soft: #3d4a5f;
+  --tile: #f4f6f9;
+  --accent: #3557d6;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0f1216; --surface: #161a20; --ink: #eceee8; --muted: #9aa1ab;
-    --rule: #2a3039; --accent: #7d96ff; --live: #5fd393; --live-bg: #13301f;
-    --wip: #f0c165; --wip-bg: #33280f; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0f1216; --surface: #161a20; --ink: #eceee8; --muted: #9aa1ab;
-  --rule: #2a3039; --accent: #7d96ff; --live: #5fd393; --live-bg: #13301f;
-  --wip: #f0c165; --wip-bg: #33280f; color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
-}
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
 
-/* Top bar */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-.mark { font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--muted); }
-.mark b { color: var(--ink); font-weight: 500; }
-.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.top nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
-.top nav a:hover { color: var(--accent); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 24px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+.mono { width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; }
+header nav { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+header nav a { text-decoration: none; }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: end; padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
-.eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px var(--live-bg); }
-h1 {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(46px, 7.2vw, 96px);
-  line-height: .92; letter-spacing: -.045em; margin: 0; font-variation-settings: "opsz" 96;
-}
-h1 .line { display: block; }
-h1 .line + .line { color: var(--accent); }
-.lede { font-size: clamp(19px, 2.1vw, 23px); line-height: 1.45; max-width: 34ch; margin: 28px 0 0; text-wrap: balance; }
-.lede em { font-style: normal; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%); }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); transition: background .15s, color .15s; }
-.btn.primary { background: var(--ink); color: var(--paper); }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; padding: clamp(32px, 6vw, 56px) 0 40px; }
+.hero-main { flex: 3 1 560px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.badge { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--card); color: var(--soft); }
+h1 { margin: 0; font-size: clamp(48px, 7vw, 80px); line-height: 1; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
+h1 span { color: var(--accent); }
+.lede { margin: 0; max-width: 620px; font-size: clamp(18px, 2vw, 20px); color: var(--soft); }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { background: var(--card); border-radius: 14px; padding: 14px 18px; min-width: 140px; }
+.stat b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.stat span { font-size: 13px; color: var(--muted); }
+.hero-cta { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; }
+.cta { text-decoration: none; text-align: center; padding: 16px; border-radius: 14px; background: var(--card); font-weight: 600; }
+.cta.dark { background: var(--ink); color: #fff; }
+.cta.dark:hover { background: var(--accent); color: #fff; }
 
-/* Ledger summary */
-.ledger { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 6px 22px; font-family: var(--font-mono); font-size: 14px; }
-.ledger h2 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
-.ledger dl { margin: 0; }
-.ledger .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--rule); }
-.ledger dt { color: var(--muted); }
-.ledger dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 24px; }
+.case { background: var(--card); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.case:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(19, 26, 38, .08); }
+.case-top { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.tag { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.case h2 { margin: 0; font-size: clamp(22px, 2.4vw, 26px); line-height: 1.25; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+.case-body { padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.case-body p { margin: 0; }
+.results { display: flex; gap: 12px; margin-top: auto; padding-top: 8px; }
+.result { flex: 1; background: var(--tile); border-radius: 14px; padding: 16px; }
+.result b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.result span { font-size: 13px; color: var(--muted); }
+.links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.links .more { color: var(--muted); }
 
-/* Section headings */
-section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--rule); }
-.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }
-.sec-head h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.03em; line-height: 1; margin: 0; text-wrap: balance; }
-.sec-head p { color: var(--muted); margin: 0; max-width: 46ch; }
+.contact { margin: 56px 0 24px; background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(32px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; }
+.contact div:first-child { flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px; }
+.contact h2 { margin: 0; font-size: clamp(32px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+.contact p { margin: 0; color: #b9c3d6; }
+.contact-links { display: flex; flex-direction: column; gap: 10px; font-weight: 600; }
+.contact a { color: #fff; }
+.contact a:hover { color: #9fb4ff; }
+footer { padding: 0 0 48px; font-size: 13px; color: var(--muted); }
 
-/* Project register */
-.register { display: grid; gap: 20px; }
-.project { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: clamp(22px, 3vw, 34px); transition: border-color .2s, transform .2s; }
-.project:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); transform: translateY(-2px); }
-.pid { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--accent); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
-.project h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
-.kind { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.status { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
-.status.live { color: var(--live); background: var(--live-bg); }
-.status.wip { color: var(--wip); background: var(--wip-bg); }
-.summary { margin: 16px 0 0; max-width: 68ch; }
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin: 22px 0 0; }
-.metric { background: var(--surface); padding: 12px 14px; }
-.metric b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.metric span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
-.points { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 72ch; }
-.points li { padding-left: 20px; position: relative; }
-.points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--accent); }
-.p-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); }
-.stack { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-family: var(--font-mono); font-size: 12px; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px; color: var(--muted); }
-.links { display: flex; gap: 10px; flex-wrap: wrap; }
-.links .btn { padding: 9px 15px; font-size: 14px; }
-
-/* Principles */
-.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
-.principle { padding: 22px 22px 22px 0; border-bottom: 1px solid var(--rule); }
-.principle h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; letter-spacing: -.01em; margin: 0 0 8px; line-height: 1.2; }
-.principle p { margin: 0; color: var(--muted); font-size: 16px; }
-
-/* Next up */
-.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.next li { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 1px dashed var(--rule); border-radius: 12px; }
-.next .tag { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); white-space: nowrap; padding-top: 3px; }
-
-.tbd { margin: 0; padding: 22px 24px; border: 1px dashed var(--rule); border-radius: 12px; font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
-
-/* Contact */
-.contact { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: end; }
-.contact h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 7vw, 88px); letter-spacing: -.045em; line-height: .92; margin: 0; text-wrap: balance; }
-.contact-links { display: grid; gap: 0; font-size: 18px; }
-.contact-links a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-.contact-links a:hover { color: var(--accent); }
-.contact-links .arrow { font-family: var(--font-mono); color: var(--muted); }
-footer { padding: 28px 0 40px; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-/* One orchestrated moment: the name rises in on load */
-@keyframes rise { from { transform: translateY(18px); opacity: .001; } to { transform: none; opacity: 1; } }
-h1 .line { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
-h1 .line + .line { animation-delay: .12s; }
-.lede, .cta, .ledger { animation: rise .7s .25s cubic-bezier(.2,.7,.2,1) both; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-
-@media (max-width: 820px) {
-  .hero, .contact { grid-template-columns: 1fr; }
-  .project { grid-template-columns: 1fr; }
-  .pid { font-size: 34px; margin-bottom: 10px; }
-  .top nav { gap: 16px; }
-}
-@media (max-width: 420px) {
-  .top nav a:not(.keep) { display: none; }
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 520px) { .results { flex-direction: column; } .case-top, .case-body { padding-left: 24px; padding-right: 24px; } }
 </style>
 </head>
 <body>
-
-<header class="wrap top">
-  <div class="mark"><b>gaurav chadha</b> / ai practitioner</div>
-  <nav aria-label="Sections">
-    <a href="#work" class="keep">Prototypes</a>
-    <a href="#approach">How I learn</a>
-    <a href="#contact" class="keep">Contact</a>
-  </nav>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top" id="top"><span class="mono" aria-hidden="true">GC</span>Gaurav Chadha</a>
+  <nav aria-label="Sections"><a href="#work">Case studies</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
-  <div class="wrap hero">
+  <section class="hero">
+    <div class="hero-main">
+      <span class="badge">Open to Transformation, Program, Product Management and AI roles</span>
+      <h1>Gaurav Chadha<br><span>AI Practitioner</span></h1>
+      <p class="lede">I lead complex, multi-team technology programs. I prototype AI against real problems, and measure whether it actually solves them.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-cta">
+      <a class="cta dark" href="https://www.linkedin.com/in/chadhag/">Connect on LinkedIn</a>
+      <a class="cta" href="https://github.com/gccodesai">See the code on GitHub</a>
+    </div>
+  </section>
+
+  <section id="work" class="grid" aria-label="Case studies"></section>
+
+  <section id="contact" class="contact">
     <div>
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to Transformation, Program, Product Management and AI roles</p>
-      <h1><span class="line">Gaurav Chadha</span><span class="line">AI Practitioner</span></h1>
-      <p class="lede">I make complex, multi-team technology programs deliver predictably. To understand AI better, I’m <em>building app prototypes with LLMs</em>: agents, retrieval, guardrails and evals.</p>
-      <div class="cta">
-        <a class="btn primary" href="#work">See the prototypes</a>
-        <a class="btn" href="https://github.com/gccodesai">GitHub ↗</a>
-      </div>
+      <h2>Have a problem worth prototyping?</h2>
+      <p>Happy to talk about programs, transformation, or where AI fits.</p>
     </div>
-    <aside class="ledger" aria-label="Portfolio summary">
-      <h2>Portfolio register</h2>
-      <dl id="ledger"></dl>
-    </aside>
-  </div>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Prototypes</h2>
-        <p>Learning projects, each open source and hosted for $0. Try the live demos in your browser with no sign-up.</p>
-      </div>
-      <div class="register" id="register"></div>
-    </div>
-  </section>
-
-  <section id="approach">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>How I learn</h2>
-        <p>Habits from running programs, applied to learning a new technology.</p>
-      </div>
-      <div class="principles">
-        <div class="principle"><h3>Understand before abstracting</h3><p>Each prototype starts without a framework, so I can see every step of how an agent or a RAG pipeline actually works.</p></div>
-        <div class="principle"><h3>Diagnose, then fix</h3><p>Guessed fixes waste cycles. I build a check that isolates the cause, then change one thing.</p></div>
-        <div class="principle"><h3>Measure what you claim</h3><p>Test sets and metrics show whether a change actually helped, so quality is measured instead of assumed.</p></div>
-        <div class="principle"><h3>Plan for failure</h3><p>Free AI services change without notice, so every prototype has time limits, retries and a backup model.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="next">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Up next</h2>
-        <p>The next prototype.</p>
-      </div>
-      <p class="tbd">TBD</p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap contact">
-      <h2>Let’s talk.</h2>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/chadhag/">LinkedIn <span class="arrow">↗</span></a>
-        <a href="https://github.com/gccodesai">GitHub · gccodesai <span class="arrow">↗</span></a>
-        <a href="mailto:gaurav.chadha@gmail.com">gaurav.chadha@gmail.com <span class="arrow">→</span></a>
-      </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/chadhag/">LinkedIn ↗</a>
+      <a href="https://github.com/gccodesai">GitHub · gccodesai ↗</a>
+      <a href="mailto:gaurav.chadha@gmail.com">gaurav.chadha@gmail.com</a>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© <span id="year">2026</span> Gaurav Chadha</span>
-  <span>Hosted free on GitHub Pages.</span>
-</footer>
+<footer>© <span id="year">2026</span> Gaurav Chadha · Hosted free on GitHub Pages</footer>
+</div>
 
 <script>
 /* ============================================================
-   YOUR PROJECTS: to add a new one, copy a block below, paste it
-   at the top of the list, and change the text. That's it.
-   status: "live" (has a working demo) or "wip" (code only for now)
-   page: optional link to a project page on this site, e.g. "cve-explorer/"
+   YOUR PROJECTS: to add one, copy a block, paste it at the top
+   of the list and change the text. Newest first.
+   color: the card's top band. Pick one from COLORS below.
+   more: optional second link (a project page or the code).
    ============================================================ */
+const COLORS = {
+  peach:  { band: "#fde9de", tag: "#9a3a10" },
+  green:  { band: "#ddf3e8", tag: "#0e6b45" },
+  blue:   { band: "#e3e9ff", tag: "#2e45b8" },
+  purple: { band: "#efe6fa", tag: "#6a2fa8" },
+  yellow: { band: "#fbf1cf", tag: "#7a5a00" }
+};
+
 const PROJECTS = [
   {
-    title: "CVE Explorer",
-    kind: "Data pipeline · LLM classification · Evals",
-    status: "live",
-    statusLabel: "Live",
-    shipped: "Dec 2026",
-    summary: "An interactive map of every published security vulnerability (CVE), rebuilt every day from the official CVE List and NIST's National Vulnerability Database. Explore by year and severity, by weakness type such as SQL injection, or by language and platform, and search 123K affected products.",
-    metrics: [
-      ["420K+", "CVEs rebuilt daily, automatically"],
-      ["63%", "sorted by rules, the rest by an LLM"],
-      ["98–99%", "correct when the pipeline decides"],
-      ["64→97%", "LLM accuracy after eval-driven prompt fixes"]
-    ],
-    points: [
-      "Combines two sources that fail in opposite directions: NVD covers older years, the CVE List and CISA cover recent ones.",
-      "Rules first, LLM second: explainable rules place most CVEs, and the LLM labels only the rest, told to answer \"unknown\" rather than guess.",
-      "A per-model quality gate: AI labels are only used from models whose latest eval scores at least 80%, and the job keeps going on cached data if NVD or the LLM is down.",
-      "Product search without a server: 8,000+ publisher names mapped onto NVD's standard names, then 123K products pre-split into small files the browser fetches on demand."
-    ],
-    stack: ["Python", "SQLite", "Gemini / Groq", "GitHub Actions", "Cloudflare Workers", "SVG + d3-hierarchy"],
-    page: "cve-explorer/",
+    domain: "Security data",
+    name: "CVE Explorer",
+    color: "peach",
+    problem: "420K+ published vulnerabilities, and the official database no longer analyzes every new one. Which weaknesses keep coming back?",
+    built: "A site rebuilt every day from two official sources, charting every vulnerability by year, severity, weakness and platform, with search across 123K products.",
+    ai: "Rules sort 63% of records; an LLM labels the rest, and is only trusted while it scores 80%+ on a hand-checked test set.",
+    results: [["98–99%", "of vulnerabilities sorted correctly"], ["Daily", "automatic refresh, $0 to run"]],
     demo: "https://cve-explorer.gccodesai.workers.dev",
-    code: "https://github.com/gccodesai/cve-explorer"
+    demoLabel: "Try CVE Explorer",
+    more: "cve-explorer/",
+    moreLabel: "How it works"
   },
   {
-    title: "Shorts Atlas",
-    kind: "AI geocoding · Evals · Guardrails",
-    status: "live",
-    statusLabel: "Live",
-    shipped: "Nov 2026",
-    summary: "Type a word, song title or theme and see YouTube Shorts about it on a world map. An LLM reads each video's title and tags to work out where it was filmed, but it has to quote its evidence, and every answer is checked against real place data before a pin goes on the map.",
-    metrics: [
-      ["91%", "correct pins (rules alone: 39%)"],
-      ["0%", "wrong pins on place-less videos (rules: 40%)"],
-      ["100%", "precision on 82 hand-labelled cases"],
-      ["~4 s", "AI time, on a free daily allowance"]
-    ],
-    points: [
-      "Three eval runs drove four fixes, including a mode where the AI has the final say, because every remaining wrong pin came from the rules.",
-      "Caught test-set leakage in the prompt examples, swapped in held-out ones, and added a test so it can't happen again.",
-      "Video text is untrusted: personal details and injection attempts are stripped before the model sees it, and a 70B vs 8B comparison picked the cheaper model at 1/7 the cost."
-    ],
-    stack: ["JavaScript", "Cloudflare Workers + Workers AI", "Llama 3.1 8B", "YouTube Data API", "MapLibre", "GitHub Actions"],
+    domain: "Maps + video",
+    name: "Shorts Atlas",
+    color: "green",
+    problem: "Short videos rarely say where they were filmed, and simple name-matching puts “Paris Hilton” in Paris.",
+    built: "Search any theme or song and see YouTube Shorts about it on a world map, playing in place.",
+    ai: "An LLM reads each title and must quote its evidence; every answer is checked against real place data before a pin appears.",
+    results: [["39→91%", "correct map pins"], ["0%", "wrong pins on place-less videos"]],
     demo: "https://shorts-atlas.pages.dev",
-    code: "https://github.com/gccodesai/shorts-atlas"
+    demoLabel: "Try Shorts Atlas",
+    more: "https://github.com/gccodesai/shorts-atlas",
+    moreLabel: "How it works"
   },
   {
-    title: "AI Governance Assistant",
-    kind: "RAG · Guardrails · Evals · Observability",
-    status: "live",
-    statusLabel: "Live",
-    shipped: "Nov 2026",
-    summary: "A chatbot that answers AI risk-management questions from the NIST AI Risk Management Framework, its Generative AI Profile and the Playbook. Every answer cites its sources, unsafe requests are stopped before they reach the model, and accuracy is measured automatically on every push.",
-    metrics: [
-      ["89%", "Hit@5 retrieval, hybrid search"],
-      ["0.73", "MRR, up from 0.58"],
-      ["100%", "prompt injections blocked"],
-      ["49", "hand-checked eval cases"]
-    ],
-    points: [
-      "Hybrid retrieval over 679 section-labelled chunks: BM25 keywords plus embeddings, fused with Reciprocal Rank Fusion. Adding section headers to chunks lifted Hit@5 from 71% to 89%.",
-      "Eight deterministic input and output guardrails: injection, PII redaction, off-topic gate, citation checks.",
-      "Every request traced step by step and exported to Langfuse. Visitors see only their own traces, and personal details are redacted before anything is logged.",
-      "Built for flaky free tiers: falls back across three Gemini models, then to Groq, when a daily quota runs out."
-    ],
-    stack: ["Python", "Gemini / Groq", "BM25 + bge-small", "Langfuse", "GitHub Actions", "Streamlit"],
+    domain: "AI governance",
+    name: "AI Governance Assistant",
+    color: "blue",
+    problem: "AI risk frameworks run to hundreds of pages. Teams need answers they can trust and trace back to the source.",
+    built: "A chatbot that answers questions from the NIST AI Risk Management Framework, citing the exact passages.",
+    ai: "Retrieval finds the right source in the top five 89% of the time; guardrails stop unsafe or off-topic requests before the model sees them.",
+    results: [["100%", "of prompt-injection attempts blocked"], ["89%", "right source in the top five"]],
     demo: "https://ai-governance-rag-gpfampw6k8z72xbgx6wby3.streamlit.app/",
-    code: "https://github.com/gccodesai/ai-governance-rag"
+    demoLabel: "Try the assistant",
+    more: "https://github.com/gccodesai/ai-governance-rag",
+    moreLabel: "How it works"
   },
   {
-    title: "Job Posting Research Agent",
-    kind: "Tool-calling agent",
-    status: "live",
-    statusLabel: "Live",
-    shipped: "Nov 2026",
-    summary: "Give it a job posting and a resume. The agent decides on its own what to research: it reads the posting, searches the web for company news and strategy, maps each requirement to resume evidence, and writes an interview-prep report with sources.",
-    metrics: [
-      ["~60", "lines for the agent loop, no framework"],
-      ["2", "LLM providers, switched by config"],
-      ["1–10", "fit score with justification"],
-      ["$0", "to run"]
-    ],
-    points: [
-      "Hand-written tool-calling loop with web search and page fetching, plus a step limit to prevent runaway runs.",
-      "Provider-agnostic HTTP client with hard deadlines, retries and automatic model fallback.",
-      "Unit tests use a fake LLM, so they're fast, free and run offline."
-    ],
-    stack: ["Python", "Gemini / Groq", "Streamlit", "DuckDuckGo Search", "BeautifulSoup", "pytest"],
+    domain: "Careers",
+    name: "Job Posting Research Agent",
+    color: "purple",
+    problem: "Preparing for an interview means digging through the posting, company news and your own resume, by hand.",
+    built: "Give it a posting and a resume, and it researches the company and maps each requirement to your experience.",
+    ai: "The agent decides what to search for, then writes a report with a fit score, honest gaps, talking points and sources.",
+    results: [["1 run", "from posting to a sourced prep report"], ["1–10", "fit score, with reasons"]],
     demo: "https://job-research-agent-8esy922xxei268vy5ga4wn.streamlit.app/",
-    code: "https://github.com/gccodesai/job-research-agent"
+    demoLabel: "Try the agent",
+    more: "https://github.com/gccodesai/job-research-agent",
+    moreLabel: "How it works"
   }
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-document.getElementById("register").innerHTML = PROJECTS.map((p, i) => {
-  const id = String(PROJECTS.length - i).padStart(2, "0");
+document.getElementById("work").innerHTML = PROJECTS.map(p => {
+  const c = COLORS[p.color] || COLORS.blue;
   return `
-  <article class="project">
-    <div class="pid" aria-hidden="true">${id}</div>
-    <div>
-      <div class="p-top">
-        <div>
-          <h3>${esc(p.title)}</h3>
-          <p class="kind">${esc(p.kind)} · ${esc(p.shipped)}</p>
-        </div>
-        <span class="status ${p.status === "live" ? "live" : "wip"}">${esc(p.statusLabel)}</span>
-      </div>
-      <p class="summary">${esc(p.summary)}</p>
-      <div class="metrics">${p.metrics.map(([v, l]) => `<div class="metric"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
-      <ul class="points">${p.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-      <div class="p-foot">
-        <div class="stack">${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-        <div class="links">
-          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}">Try the live demo ↗</a>` : ""}
-          ${p.page ? `<a class="btn" href="${esc(p.page)}">Project page</a>` : ""}
-          <a class="btn" href="${esc(p.code)}">View code ↗</a>
-        </div>
+  <article class="case">
+    <div class="case-top" style="background:${c.band}">
+      <span class="tag" style="color:${c.tag}">${esc(p.domain)} · ${esc(p.name)}</span>
+      <h2>${esc(p.problem)}</h2>
+    </div>
+    <div class="case-body">
+      <p><b>What I built.</b> ${esc(p.built)}</p>
+      <p><b>How AI helps.</b> ${esc(p.ai)}</p>
+      <div class="results">${p.results.map(([v, l]) => `<div class="result"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+      <div class="links">
+        ${p.demo ? `<a href="${esc(p.demo)}">${esc(p.demoLabel || "Try it live")} ↗</a>` : ""}
+        ${p.more ? `<a class="more" href="${esc(p.more)}">${esc(p.moreLabel || "How it works")}</a>` : ""}
       </div>
     </div>
   </article>`;
 }).join("");
 
-const live = PROJECTS.filter(p => p.status === "live").length;
-const rows = [
-  ["Prototypes", PROJECTS.length],
-  ["Live demos", live],
-  ["Latest", PROJECTS[0].shipped],
-  ["Hosting cost", "$0.00"]
-];
-document.getElementById("ledger").innerHTML = rows.map(([k, v]) => `<div class="row"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+const live = PROJECTS.filter(p => p.demo).length;
+document.getElementById("stats").innerHTML = [
+  [live, "live prototypes"],
+  ["Open", "source, every one"],
+  ["$0", "to run, all of them"]
+].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
