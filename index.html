@@ -104,8 +104,8 @@ footer { padding: 0 0 48px; font-size: 13px; color: var(--muted); }
       <div class="stats" id="stats"></div>
     </div>
     <div class="hero-cta">
-      <a class="cta dark" href="https://www.linkedin.com/in/chadhag/">Connect on LinkedIn</a>
-      <a class="cta" href="https://github.com/gccodesai">See the code on GitHub</a>
+      <a class="cta dark" href="https://www.linkedin.com/in/chadhag/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="cta" href="https://github.com/gccodesai" target="_blank" rel="noopener">See the code on GitHub</a>
     </div>
   </section>
 
@@ -117,8 +117,8 @@ footer { padding: 0 0 48px; font-size: 13px; color: var(--muted); }
       <p>Happy to talk about programs, transformation, or where AI fits.</p>
     </div>
     <div class="contact-links">
-      <a href="https://www.linkedin.com/in/chadhag/">LinkedIn ↗</a>
-      <a href="https://github.com/gccodesai">GitHub · gccodesai ↗</a>
+      <a href="https://www.linkedin.com/in/chadhag/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/gccodesai" target="_blank" rel="noopener">GitHub · gccodesai ↗</a>
       <a href="mailto:gaurav.chadha@gmail.com">gaurav.chadha@gmail.com</a>
     </div>
   </section>
@@ -212,8 +212,8 @@ document.getElementById("work").innerHTML = PROJECTS.map(p => {
       <p><b>How AI helps.</b> ${esc(p.ai)}</p>
       <div class="results">${p.results.map(([v, l]) => `<div class="result"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
       <div class="links">
-        ${p.demo ? `<a href="${esc(p.demo)}">${esc(p.demoLabel || "Try it live")} ↗</a>` : ""}
-        ${p.more ? `<a class="more" href="${esc(p.more)}">${esc(p.moreLabel || "How it works")}</a>` : ""}
+        ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.demoLabel || "Try it live")} ↗</a>` : ""}
+        ${p.more ? `<a class="more" href="${esc(p.more)}" target="_blank" rel="noopener">${esc(p.moreLabel || "How it works")}</a>` : ""}
       </div>
     </div>
   </article>`;
